@@ -976,8 +976,8 @@ repositories:
   - category: security
     cncf_status: sandbox
     name: OpenShell
-    owner: NVIDIA
-    repo: OpenShell
+    owner: ai-openshell
+    repo: openshell
   - category: configuration
     cncf_status: sandbox
     name: OpenTofu

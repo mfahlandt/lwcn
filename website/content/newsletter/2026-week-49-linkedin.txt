@@ -1,0 +1,21 @@
+📦 Crossplane v2.5.0 Released, Kubernetes v1.38 Preview Available
+
+This week, Crossplane released version 2.5.0, which includes a breaking change affecting namespaced Composite Resources. Concurrently, a preview of Kubernetes v1.38 provided insights into upcoming features. Multiple projects also addressed security vulnerabilities and introduced new capabilities.
+
+🚀 Key releases:
+- Crossplane v2.5.0: This release introduces a change where namespaced Composite Resources (XRs) can no longer compose cluster-scoped resources. This alters resource composition behavior for functions interacting with namespaced XRs. Additionally, Crossplane v1.20 reached its end-of-life (EOL) with the v1.20.15 patch release.
+- Velero v1.19.0: This version adds a block data mover feature, expanding data migration capabilities for Kubernetes backups.
+- Open Policy Agent (OPA) v1.23.0: The release introduces enforcement of bundle structure rooted at their .manifest file, adds a Lucene (Solr) target for the Compile API, and hardens the MySQL Compile API target with startswith, endswith, and contains functions.
+- KubeRay v1.8.0: A beta version of the Ray History Server is included, which allows viewing running RayClusters without direct proxying to the live cluster by periodically uploading logs to an object store.
+- Cozystack v1.7.3 and v1.6.6: These patch releases address five security fixes across monitoring, Harbor, bucket, backups, and Info packages. Version 1.6.6 also mitigates CVE-2026-114938 (OpenSearch) and CVE-2026-97045.
+
+📰 Notable news:
+- Kubernetes v1.38 Sneak Peek: The Kubernetes blog published a preview of features planned for the upcoming v1.38 release. This provides early visibility into potential API changes and new functionalities.
+
+💬 Community highlights:
+No distinct community-wide factual topics were reported this week beyond project releases and technical previews.
+
+How do changes in resource composition and data migration features impact your approach to managing cloud-native applications?
+
+📖 Read the full newsletter with all releases and articles: https://lwcn.dev/newsletter/2026-week-49/
+#Kubernetes #CloudNative #OpenSource #K8s #DevOps
