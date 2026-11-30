@@ -1,0 +1,8 @@
+📦 Last Week in Cloud Native: Crossplane v2.5.0, Cozystack security fixes, and Kubernetes v1.38 preview.
+
+Highlights this week:
+- Crossplane v2.5.0 changes namespaced XRs: cannot compose cluster-scoped resources.
+- Cozystack v1.7.3 & v1.6.6: Five security fixes, mitigates CVE-2026-114938, CVE-2026-97045.
+- Kubernetes v1.38: Preview of planned features published.
+
+👉 Check out the latest edition in my newsletter!

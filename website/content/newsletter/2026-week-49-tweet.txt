@@ -1,0 +1,6 @@
+📦 Crossplane v2.5.0 released. Cozystack security fixes. Kubernetes v1.38 preview.
+
+- Crossplane v2.5.0: Namespaced XRs cannot compose cluster-scoped resources.
+- Cozystack v1.7.3/v1.6.6: Security fixes, incl. CVE-2026-114938, CVE-2026-97045.
+- Kubernetes v1.38: Feature preview published.
+Full breakdown:
