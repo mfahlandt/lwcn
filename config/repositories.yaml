@@ -423,6 +423,11 @@ repositories:
     name: Agent Substrate
     owner: agent-substrate
     repo: substrate
+  - category: build
+    cncf_status: sandbox
+    name: agentregistry
+    owner: agentregistry-dev
+    repo: agentregistry
   - category: orchestration
     cncf_status: sandbox
     name: Agones

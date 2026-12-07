@@ -1,0 +1,8 @@
+📦 Kubernetes ecosystem updates: Helm, Prometheus, and containerd released.
+
+Highlights this week:
+🛡️ Helm v4.3.3 and v3.22.2 patch security vulnerabilities
+⚙️ Prometheus v3.13.6 updates to Go 1.26.11 to fix GO-2026-6859
+🐛 containerd v2.4.3 fixes image pull cancellation bugs
+
+👉 Check out the latest edition in my newsletter!

@@ -1,0 +1,4 @@
+📦 Ecosystem updates: Helm v4.3.3, Prometheus v3.13.6, containerd v2.4.3.
+🛡️ Helm patches security issues
+⚙️ Prometheus updates to Go 1.26.11 (GO-2026-6859)
+Full breakdown:
