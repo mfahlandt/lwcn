@@ -1,0 +1,34 @@
+📦 Kubernetes and Cloud Native Ecosystem Update: Security Patches and Runtime Updates
+
+The past week in the cloud-native ecosystem brought critical security releases, including patch updates for Helm and Prometheus addressing dependency vulnerabilities, alongside significant component releases across container runtimes and storage controllers. Maintainers delivered 179 stable releases focusing on vulnerability mitigation and stability fixes.
+
+🚀 Key Releases
+
+Helm v4.3.3 and v3.22.2
+Both versions arrived as security releases, containing patches for reported security vulnerabilities. Users are advised to upgrade to mitigate these issues.
+
+Prometheus v3.13.6
+This maintenance release updates its build environment to Go 1.26.11 to fix a networking vulnerability (GO-2026-6859). It also bumps golang.org/x/net to v0.62.0 for HTML parsing fixes and updates OpenTelemetry to v1.47.0.
+
+Containerd v2.4.3 and v2.3.8
+The new patch versions for containerd fix an issue where image pulls were incorrectly cancelled for lack of progress while container layers were actively being unpacked.
+
+Kube-OVN v1.15.37
+This release updates the 1.15 maintenance branch with underlay reliability fixes and IP subnet label reconciliation improvements. Notably, it removes VLAN interface preservation from the underlay path, requiring configuration review for deployments relying on the previous behavior.
+
+K3s v1.35.11+k3s1
+This distribution release updates the embedded Traefik chart to version 40.x. This introduces a breaking change for ingress-nginx migrations by renaming the provider from kubernetesIngressNginx to kubernetesIngressNGINX.
+
+📰 Notable News and Trends
+
+Recent publications from ecosystem maintainers highlighted architectural changes in core tooling. The CNCF published documentation detailing that CRI-O has ended support for container-level restore functionality. Additionally, Kubernetes maintainers highlighted the Pressure Stall Information (PSI) kernel metric as a diagnostic tool for resource contention beyond traditional CPU utilization measurements.
+
+💬 Community Highlights
+
+Discussions across developer forums centered on operational challenges with automated coding agents, verification workflows in software factories, and strategies for diagnosing cluster resource contention using kernel-level metrics.
+
+What diagnostic methods do you rely on most when identifying intermittent resource contention in large clusters?
+
+📖 Read the full newsletter with all releases and articles: https://lwcn.dev/newsletter/2026-week-50/
+
+#Kubernetes #CloudNative #OpenSource #K8s #DevOps
