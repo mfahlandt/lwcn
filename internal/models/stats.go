@@ -11,7 +11,6 @@ type RepoStats struct {
 	Category   string    `json:"category,omitempty"`
 	Commits    int       `json:"commits"`
 	MergedPRs  int       `json:"merged_prs"`
-	OpenedPRs  int       `json:"opened_prs,omitempty"`
 	WindowFrom time.Time `json:"window_from"`
 	WindowTo   time.Time `json:"window_to"`
 }

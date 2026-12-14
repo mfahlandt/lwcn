@@ -2,6 +2,7 @@ package github
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"time"
@@ -53,26 +54,43 @@ func (c *Client) GetRepoStats(ctx context.Context, owner, repo, category string,
 	// GitHub search rate limit is 30 req/min authenticated; caller adds delay.
 	dateRange := fmt.Sprintf("%s..%s", start.UTC().Format("2006-01-02T15:04:05Z"), lastSecond.UTC().Format("2006-01-02T15:04:05Z"))
 	mergedQuery := fmt.Sprintf("repo:%s/%s is:pr is:merged merged:%s", owner, repo, dateRange)
-	if res, _, err := c.gh.Search.Issues(ctx, mergedQuery, &github.SearchOptions{ListOptions: github.ListOptions{PerPage: 1}}); err == nil && res != nil {
-		stats.MergedPRs = res.GetTotal()
-	} else if err != nil {
+	if total, err := c.searchTotal(ctx, mergedQuery); err == nil {
+		stats.MergedPRs = total
+	} else {
 		log.Printf("  merged-PR search failed for %s/%s: %v", owner, repo, err)
-	}
-
-	// --- Opened PRs (optional neutral metric) ---
-	openedQuery := fmt.Sprintf("repo:%s/%s is:pr created:%s", owner, repo, dateRange)
-	if res, _, err := c.gh.Search.Issues(ctx, openedQuery, &github.SearchOptions{ListOptions: github.ListOptions{PerPage: 1}}); err == nil && res != nil {
-		stats.OpenedPRs = res.GetTotal()
-	} else if err != nil {
-		log.Printf("  opened-PR search failed for %s/%s: %v", owner, repo, err)
 	}
 
 	return stats, nil
 }
 
+// searchTotal returns the result count of an issue search. On a rate-limit
+// error it waits for the reset once and retries, so a burst doesn't silently
+// turn into zero counts in the "Numbers of the Week" ranking.
+func (c *Client) searchTotal(ctx context.Context, query string) (int, error) {
+	opts := &github.SearchOptions{ListOptions: github.ListOptions{PerPage: 1}}
+	for attempt := 0; ; attempt++ {
+		res, _, err := c.gh.Search.Issues(ctx, query, opts)
+		var rl *github.RateLimitError
+		if attempt == 0 && errors.As(err, &rl) {
+			wait := time.Until(rl.Rate.Reset.Time) + time.Second
+			log.Printf("  search rate limit hit, waiting %s", wait.Round(time.Second))
+			select {
+			case <-time.After(wait):
+			case <-ctx.Done():
+				return 0, ctx.Err()
+			}
+			continue
+		}
+		if err != nil {
+			return 0, err
+		}
+		return res.GetTotal(), nil
+	}
+}
+
 // FetchAllStats iterates over repos and collects stats for the given window.
-// Respects search-API rate limits with a conservative delay (~2.5s per repo
-// ≈ 24 req/min, 2 search calls each -> stays under 30/min).
+// Respects search-API rate limits with a conservative delay (~2.5s per repo,
+// 1 search call each ≈ 24 req/min -> stays under 30/min).
 func (c *Client) FetchAllStats(ctx context.Context, repos []models.Repository, start, end time.Time) []models.RepoStats {
 	log.Printf("Collecting repo stats from %s to %s for %d repos...",
 		start.Format("2006-01-02"), end.Format("2006-01-02"), len(repos))
@@ -85,7 +103,7 @@ func (c *Client) FetchAllStats(ctx context.Context, repos []models.Repository, s
 			log.Printf("  error: %v", err)
 			continue
 		}
-		if s.Commits > 0 || s.MergedPRs > 0 || s.OpenedPRs > 0 {
+		if s.Commits > 0 || s.MergedPRs > 0 {
 			out = append(out, s)
 		}
 		// Throttle to stay under the 30 req/min search API limit.

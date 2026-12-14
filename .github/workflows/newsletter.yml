@@ -2,13 +2,15 @@ name: Generate Weekly Newsletter
 
 on:
   schedule:
-    # Every Monday at 05:23 UTC.
-    # NOTE: GitHub Actions runs scheduled workflows on a best-effort basis and
-    # delays them when the global queue is busy. The top of the hour (minute 0)
-    # is the most congested slot because tens of thousands of repos schedule
-    # there, which is why a "0 6 * * 1" job appeared to drift later every week.
-    # Using an odd minute (:23) just before the 06:00 peak minimizes the delay.
+    # Several Monday slots (UTC). GitHub Actions runs scheduled workflows on a
+    # best-effort basis and has delayed or dropped single slots by many hours.
+    # The first slot that actually fires generates the draft; the `check` job
+    # makes every later slot a no-op for that week. Odd minutes avoid the
+    # congested top-of-the-hour queue.
+    - cron: '23 1 * * 1'
+    - cron: '47 2 * * 1'
     - cron: '23 5 * * 1'
+    - cron: '47 7 * * 1'
   workflow_dispatch:
     inputs:
       skip_ai:
@@ -26,8 +28,38 @@ env:
   # https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
   ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
 
+# Serialize runs so a second slot only checks after the first has pushed its branch.
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: website/content/newsletter
+
+      # Manual runs always generate; only scheduled runs are deduplicated.
+      - name: Skip if this week's draft already exists
+        id: guard
+        if: github.event_name == 'schedule'
+        run: |
+          week=$(date -u +%V)
+          file="website/content/newsletter/$(date -u +%G)-week-${week}.md"
+          branch=$(git ls-remote --heads origin "newsletter/week-${week}-$(date -u +%Y)-*")
+          if [ -f "$file" ] || [ -n "$branch" ]; then
+            echo "Week ${week} already generated, skipping. file=$([ -f "$file" ] && echo yes || echo no) branch=${branch:-none}"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
   generate-newsletter:
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
 
     steps:

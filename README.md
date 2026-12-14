@@ -174,7 +174,7 @@ The project includes four automated workflows:
 | Workflow | File | Trigger | Description |
 |----------|------|---------|-------------|
 | **Deploy** | `.github/workflows/deploy.yml` | Push to main | Builds and deploys Hugo site to GitHub Pages |
-| **Newsletter** | `.github/workflows/newsletter.yml` | Weekly (Monday 6:00 UTC) or Manual | Crawls news, generates newsletter, creates PR |
+| **Newsletter** | `.github/workflows/newsletter.yml` | Weekly (several Monday UTC slots, first one wins) or Manual | Crawls news, generates newsletter, creates PR |
 | **Send Email** | `.github/workflows/send-newsletter.yml` | Newsletter merged to main | Creates draft email in Buttondown |
 | **Test** | `.github/workflows/test.yml` | On PR | Runs Go tests and linting |
 
@@ -225,7 +225,7 @@ You can manually trigger the newsletter generation:
 
 **Weekly Newsletter Flow:**
 ```
-Monday 6:00 UTC
+Monday (first scheduled slot that fires; later slots skip)
     ↓
 Sync CNCF projects from Landscape YAML
     ↓
