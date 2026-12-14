@@ -208,7 +208,8 @@ func (c *GeminiClient) GenerateNewsletter(ctx context.Context, releases []models
 	apiCtx, cancel := context.WithTimeout(ctx, DefaultAPITimeout)
 	defer cancel()
 
-	prompt := buildPrompt(releases, news, stats, previous)
+	stableReleases := filterStableReleases(releases)
+	prompt := buildPrompt(stableReleases, news, previous)
 
 	resp, err := c.model.GenerateContent(apiCtx, genai.Text(prompt))
 	if err != nil {
@@ -220,6 +221,7 @@ func (c *GeminiClient) GenerateNewsletter(ctx context.Context, releases []models
 	}
 
 	content := fmt.Sprintf("%v", resp.Candidates[0].Content.Parts[0])
+	content = replaceNumbersSection(content, stableReleases, stats)
 
 	newsletter := &models.Newsletter{
 		Content:   content,
@@ -230,10 +232,7 @@ func (c *GeminiClient) GenerateNewsletter(ctx context.Context, releases []models
 	return newsletter, nil
 }
 
-func buildPrompt(releases []models.Release, news []models.NewsItem, stats []models.RepoStats, previous *PreviousCoverage) string {
-	// Filter out pre-releases (RC, alpha, beta, test)
-	stableReleases := filterStableReleases(releases)
-
+func buildPrompt(stableReleases []models.Release, news []models.NewsItem, previous *PreviousCoverage) string {
 	prompt := `You are a technical writer creating a weekly Cloud Native newsletter called "Last Week in Cloud Native" (LWCN).
 
 Write a newsletter in Markdown format based on the following releases and news items.
@@ -279,21 +278,7 @@ Report the TOPICS and FACTUAL SUBJECTS of the discussions only — do NOT repeat
 opinions, hot takes, sentiment, praise or criticism from commenters. 2-3 sentences max.
 
 ## 📊 Numbers of the Week
-Render the neutral, data-driven metrics provided in the "REPO ACTIVITY STATS" section below.
-Use EXACTLY the numbers given — do NOT invent, estimate or round them. If a section's data is
-empty, omit that sub-list. Format:
-
-- Total stable releases: X across Y projects (computed from the releases list)
-- Top 3 projects by commits this week:
-  1. owner/repo — N commits
-  2. owner/repo — N commits
-  3. owner/repo — N commits
-- Top 3 projects by merged pull requests this week:
-  1. owner/repo — N merged PRs
-  2. owner/repo — N merged PRs
-  3. owner/repo — N merged PRs
-
-No commentary, no ranking adjectives ("leading", "dominant", "busy") — just the numbers.
+Do not write this section. It will be added from verified data after generation.
 
 DO NOT add any "View all articles" link - this will be added automatically.
 
@@ -310,8 +295,6 @@ STABLE RELEASES (pre-filtered, no RC/alpha/beta):
 			r.RepoOwner, r.RepoName, r.TagName, r.Category, r.PublishedAt.Format(time.RFC3339), r.URL, name, truncateText(body, 500))
 	}
 
-	prompt += fmt.Sprintf("\nTotal: %d stable releases\n", len(stableReleases))
-
 	prompt += "\n\nNEWS ITEMS (use these to write summaries, DO NOT list them individually):\n"
 
 	for _, n := range news {
@@ -320,10 +303,6 @@ STABLE RELEASES (pre-filtered, no RC/alpha/beta):
 		prompt += fmt.Sprintf("\n- [%s] %s\n  Published (HN: submitted): %s\n  URL: %s\n  Description: %s\n",
 			newsSourceLabel(n), title, n.PublishedAt.Format(time.RFC3339), n.URL, truncateText(desc, 200))
 	}
-
-	// Inject neutral, pre-computed activity metrics for the "Numbers of the Week" section.
-	prompt += "\n\nREPO ACTIVITY STATS (authoritative numbers — use EXACTLY these values, do not modify):\n"
-	prompt += formatStatsForPrompt(stats)
 
 	prompt += "\n\nPREVIOUSLY COVERED (summaries of earlier editions — do NOT repeat these topics):\n"
 	prompt += formatPreviousCoverage(previous)
@@ -334,38 +313,62 @@ STABLE RELEASES (pre-filtered, no RC/alpha/beta):
 	return sanitizeUTF8(prompt)
 }
 
-// formatStatsForPrompt renders the collected neutral metrics into a compact,
-// deterministic block. It emits the top projects by commits and by merged PRs
-// so the model can render them verbatim into the "Numbers of the Week" section.
-func formatStatsForPrompt(stats []models.RepoStats) string {
-	if len(stats) == 0 {
-		return "(no stats collected — omit the top-3 sub-lists in the 'Numbers of the Week' section)\n"
+func replaceNumbersSection(content string, stableReleases []models.Release, stats []models.RepoStats) string {
+	const heading = "## 📊 Numbers of the Week"
+	section := buildNumbersSection(stableReleases, stats)
+	start := strings.Index(content, heading)
+	if start < 0 {
+		return strings.TrimRight(content, "\n\r\t ") + "\n\n" + section
 	}
 
-	byCommits := make([]models.RepoStats, len(stats))
-	copy(byCommits, stats)
-	sort.Slice(byCommits, func(i, j int) bool { return byCommits[i].Commits > byCommits[j].Commits })
+	bodyStart := start + len(heading)
+	nextHeading := strings.Index(content[bodyStart:], "\n## ")
+	if nextHeading < 0 {
+		return content[:start] + section
+	}
 
-	byMerged := make([]models.RepoStats, len(stats))
-	copy(byMerged, stats)
-	sort.Slice(byMerged, func(i, j int) bool { return byMerged[i].MergedPRs > byMerged[j].MergedPRs })
+	nextHeading += bodyStart
+	return content[:start] + section + "\n" + content[nextHeading+1:]
+}
+
+func buildNumbersSection(stableReleases []models.Release, stats []models.RepoStats) string {
+	projects := make(map[string]struct{}, len(stableReleases))
+	for _, release := range stableReleases {
+		if release.RepoOwner != "" && release.RepoName != "" {
+			projects[release.RepoOwner+"/"+release.RepoName] = struct{}{}
+		}
+	}
 
 	var b strings.Builder
-	b.WriteString("Top projects by commits (use these exact numbers):\n")
-	for i, s := range byCommits {
-		if i >= 3 || s.Commits == 0 {
+	b.WriteString("## 📊 Numbers of the Week\n\n")
+	fmt.Fprintf(&b, "- Total stable releases: %d across %d projects\n", len(stableReleases), len(projects))
+	appendTopStats(&b, stats, "commits", "commits", func(s models.RepoStats) int { return s.Commits })
+	appendTopStats(&b, stats, "merged pull requests", "merged PRs", func(s models.RepoStats) int { return s.MergedPRs })
+	return strings.TrimRight(b.String(), "\n")
+}
+
+func appendTopStats(b *strings.Builder, stats []models.RepoStats, title, label string, value func(models.RepoStats) int) {
+	ranked := append([]models.RepoStats(nil), stats...)
+	sort.Slice(ranked, func(i, j int) bool {
+		left, right := value(ranked[i]), value(ranked[j])
+		if left != right {
+			return left > right
+		}
+		return ranked[i].RepoOwner+"/"+ranked[i].RepoName < ranked[j].RepoOwner+"/"+ranked[j].RepoName
+	})
+
+	count := 0
+	for _, s := range ranked {
+		n := value(s)
+		if n <= 0 || count == 3 {
 			break
 		}
-		fmt.Fprintf(&b, "  %d. %s/%s — %d commits\n", i+1, s.RepoOwner, s.RepoName, s.Commits)
-	}
-	b.WriteString("Top projects by merged pull requests (use these exact numbers):\n")
-	for i, s := range byMerged {
-		if i >= 3 || s.MergedPRs == 0 {
-			break
+		if count == 0 {
+			fmt.Fprintf(b, "\n- Top 3 projects by %s this week:\n", title)
 		}
-		fmt.Fprintf(&b, "  %d. %s/%s — %d merged PRs\n", i+1, s.RepoOwner, s.RepoName, s.MergedPRs)
+		count++
+		fmt.Fprintf(b, "  %d. %s/%s — %d %s\n", count, s.RepoOwner, s.RepoName, n, label)
 	}
-	return b.String()
 }
 
 // newsSourceLabel tags vendor-blog items so the model applies rule 8.
