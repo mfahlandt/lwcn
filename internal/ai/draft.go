@@ -171,17 +171,17 @@ A complete list of all cloud native articles and news from this week.
 }
 
 func generateSummary(newsletter *models.Newsletter) string {
-	releaseCount := len(newsletter.Releases)
+	stableReleases := filterStableReleases(newsletter.Releases)
 	newsCount := len(newsletter.NewsItems)
 
 	majorReleases := []string{}
-	for _, r := range newsletter.Releases {
+	for _, r := range stableReleases {
 		if isMajorRelease(r.TagName) {
 			majorReleases = append(majorReleases, fmt.Sprintf("%s %s", r.RepoName, r.TagName))
 		}
 	}
 
-	summary := fmt.Sprintf("This week: %d releases, %d news items.", releaseCount, newsCount)
+	summary := fmt.Sprintf("This week: %d stable releases, %d news items.", len(stableReleases), newsCount)
 	if len(majorReleases) > 0 {
 		summary += fmt.Sprintf(" Notable: %s.", strings.Join(majorReleases[:min(3, len(majorReleases))], ", "))
 	}
