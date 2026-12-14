@@ -1,4 +1,4 @@
 📦 OPA v1.23.2 fixes GHSA-3286-9922-cjp3.
-🐘 CloudNativePG v1.31.0 updates default PostgreSQL to 19.0.
+🐘 CloudNativePG v1.31 adds PostgreSQL 19 support; new clusters without a set image default to 19.0.
 ✂️ Gardener v1.156.0 removes vpa-in-place-updates webhook.
 Full breakdown:

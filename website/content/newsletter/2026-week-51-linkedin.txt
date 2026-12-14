@@ -11,7 +11,7 @@ Distribution v3.1.4
 The OCI registry implementation v3.1.4 fixes two security vulnerabilities while improving blob transfer efficiency, tag listing operations, and garbage collection performance.
 
 CloudNativePG v1.31.0
-This PostgreSQL operator release updates the default image to PostgreSQL 19.0 (trixie) for new clusters. Upgrading triggers a one-time rolling update of all managed clusters due to modifications in the liveness probe grace period and ServiceAccount token configurations within the Pod definitions.
+This PostgreSQL operator release adds PostgreSQL 19 support and uses PostgreSQL 19.0 (trixie) as the default image for new clusters without an explicitly configured image. Existing clusters keep their current image. Upgrading triggers a one-time rolling update due to changes to the liveness probe grace period and ServiceAccount token settings.
 
 Prometheus v3.17.0
 Prometheus v3.17.0 introduces internal architectural changes and component updates. The accompanying v3.13.7 patch release simultaneously resolves platform flag configuration issues in multi-architecture container builds.
@@ -26,6 +26,8 @@ OpenFGA and Spin also issued security-focused updates. OpenFGA v1.23.1 refactors
 📰 Ecosystem News & Trends
 
 Recent project announcements highlight ongoing developments in cluster scheduling and observability. The Kubernetes project detailed integration improvements between Kueue and Karpenter, focusing on capacity-aware admission using CapacityBuffers. Additionally, the CNCF published implementation guidance regarding OpenTelemetry tracing for multi-stage execution pipelines and discussed trust management models for multicluster mesh environments.
+
+Advent of Cloud Native is a cloud-native advent calendar featuring 12 CNCF projects through maintainer interviews and hands-on challenges, with new doors opening every other day through December 23. Explore it at https://aocn.dev/how-it-works/.
 
 💬 Community Discussion
 
