@@ -1,0 +1,8 @@
+📦 171 open source releases this week, including OPA v1.23.2 and CloudNativePG v1.31.0.
+
+Highlights:
+🛡️ OPA v1.23.2 fixes GHSA-3286-9922-cjp3 (empty set evaluation bug)
+🐘 CloudNativePG v1.31.0 defaults to PostgreSQL 19.0 and triggers a rolling update
+✂️ Gardener v1.156.0 removes the vpa-in-place-updates webhook
+
+👉 Check out the latest edition in my newsletter!

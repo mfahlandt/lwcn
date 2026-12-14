@@ -1,0 +1,4 @@
+📦 OPA v1.23.2 fixes GHSA-3286-9922-cjp3.
+🐘 CloudNativePG v1.31.0 updates the default PostgreSQL version to 19.0 and triggers rolling updates.
+✂️ Gardener v1.156.0 removes the vpa-in-place-updates webhook.
+Full breakdown:
