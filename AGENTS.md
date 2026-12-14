@@ -334,7 +334,7 @@ is missing):
 ## API Rate Limits
 
 - **GitHub API**: 5000 requests/hour with token, 60/hour without
-- **GitHub Search API** (used for `stats-*.json`): 30 req/min authenticated — `FetchAllStats` throttles to 2.5s/repo.
+- **GitHub Search API** (used for `stats-*.json`): 30 req/min authenticated — `FetchAllStats` makes one search call per repo, throttles to 2.5s/repo and waits for the reset once on a rate-limit error.
 - **Gemini API**: Check current limits at Google AI Studio. Weekly run costs 3 calls (newsletter + long LinkedIn + combined shorts).
 
 ## Notes for AI Assistants
@@ -362,4 +362,4 @@ is missing):
    - `YYYY-week-XX-linkedin-short.txt`: Short teaser post to promote the LinkedIn newsletter
    Use the `-linkedin` flag to generate only LinkedIn posts without the full newsletter.
 
-8. **Weekly Workflow**: The newsletter workflow runs every Monday at 6:00 UTC via GitHub Actions and creates a PR for review.
+8. **Weekly Workflow**: The newsletter workflow has several Monday UTC cron slots (GitHub delays scheduled runs by hours). The first slot that fires creates the PR; a `check` job skips later scheduled slots once this week's file or `newsletter/week-XX-YYYY-*` branch exists. Manual runs are never skipped.
