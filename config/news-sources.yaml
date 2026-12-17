@@ -84,6 +84,28 @@ rss_feeds:
     url: "https://opensource.googleblog.com/feeds/posts/default"
     vendor: true
 
+  # Optional additions (2027)
+  - name: "Tekton Blog"
+    url: "https://tekton.dev/blog/index.xml"
+
+  - name: "Podman Blog"
+    url: "https://blog.podman.io/feed/"
+
+  - name: "Open Source Initiative"
+    url: "https://opensource.org/feed"
+
+  - name: "Gaia-X"
+    url: "https://gaia-x.eu/feed/"
+    require_oss: true
+
+  - name: "Heise Open Source"
+    url: "https://www.heise.de/open/news/news-atom.xml"
+    require_oss: true
+
+  - name: "Chainguard Unchained"
+    url: "https://www.chainguard.dev/unchained/rss.xml"
+    vendor: true
+
   # Kubernetes Blog
   - name: "Kubernetes Blog"
     url: "https://kubernetes.io/feed.xml"
