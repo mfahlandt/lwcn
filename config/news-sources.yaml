@@ -5,6 +5,10 @@ rss_feeds:
   - name: "CNCF Blog"
     url: "https://www.cncf.io/feed/"
 
+  # Linux Foundation Blog
+  - name: "Linux Foundation Blog"
+    url: "https://www.linuxfoundation.org/blog/rss.xml"
+
   # Kubernetes Blog
   - name: "Kubernetes Blog"
     url: "https://kubernetes.io/feed.xml"
@@ -25,11 +29,6 @@ rss_feeds:
   - name: "NeoNephos Blog"
     url: "https://neonephos.org/feeds/blog/rss.xml"
 
-  # Broad editorial feed: only keep items with an open-source signal.
-  - name: "TechTarget"
-    url: "https://www.techtarget.com/cybersecurity/rss/ContentSyndication.xml"
-    require_oss: true
-
   # ------------------------------------------------------------------
   # Vendor / cloud-provider blogs (vendor: true)
   # LWCN covers open source only. Items from vendor feeds are kept ONLY if
@@ -49,15 +48,11 @@ rss_feeds:
     vendor: true
 
   - name: "Microsoft Open Source"
-    url: "https://cloudblogs.microsoft.com/opensource/feed/"
+    url: "https://opensource.microsoft.com/blog/feed/"
     vendor: true
 
   - name: "Azure DevOps Blog"
     url: "https://devblogs.microsoft.com/devops/feed/"
-    vendor: true
-
-  - name: "Azure Updates"
-    url: "https://azure.microsoft.com/en-us/updates/feed/"
     vendor: true
 
   - name: "Google Cloud Blog"

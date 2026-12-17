@@ -80,7 +80,7 @@ func TestParseLandscape(t *testing.T) {
 	want := []models.Repository{
 		{Owner: "opentofu", Repo: "opentofu", Name: "OpenTofu", Category: "configuration", CNCFStatus: "sandbox"},
 		{Owner: "notaryproject", Repo: "notation", Name: "Notary Project", Category: "security", CNCFStatus: "incubating"},
-		{Owner: "confidential-containers", Repo: "operator", Name: "Confidential Containers", Category: "security", CNCFStatus: "sandbox"},
+		{Owner: "confidential-containers", Repo: "confidential-containers", Name: "Confidential Containers", Category: "security", CNCFStatus: "sandbox"},
 		{Owner: "open-telemetry", Repo: "opentelemetry-collector", Name: "OpenTelemetry", Category: "observability", CNCFStatus: "graduated"},
 	}
 	if !reflect.DeepEqual(repos, want) {

@@ -19,11 +19,11 @@ additional_repositories:
     repo: podman
     name: Podman
     category: container-runtime
-  - owner: containers
+  - owner: podman-container-tools
     repo: buildah
     name: Buildah
     category: build
-  - owner: containers
+  - owner: podman-container-tools
     repo: skopeo
     name: Skopeo
     category: container-tools
@@ -87,10 +87,6 @@ additional_repositories:
     category: database
 
   # Build Tools
-  - owner: google
-    repo: ko
-    name: ko
-    category: build
 
   # Security
   - owner: aquasecurity
@@ -113,15 +109,11 @@ additional_repositories:
     category: identity
 
   # Backup
-  - owner: vmware-tanzu
-    repo: velero
-    name: Velero
-    category: backup
 
   # SBOM
   - owner: seebom-labs
-    repo: seebom
-    name: SeeBOM
+    repo: BOMHort
+    name: BOMHort
     category: security
 
   # OpenSSF security projects (not part of the CNCF Landscape)
@@ -219,3 +211,115 @@ additional_repositories:
     repo: chantico
     name: Chantico
     category: sustainability
+
+  # OpenSSF projects from the TAC project list (github.com/ossf/tac)
+  - owner: ossf
+    repo: best-practices-badge
+    name: Best Practices Badge
+    category: security
+  - owner: sigstore
+    repo: fulcio
+    name: Sigstore Fulcio
+    category: security
+  - owner: slsa-framework
+    repo: slsa
+    name: SLSA
+    category: security
+  - owner: guacsec
+    repo: guac
+    name: GUAC
+    category: security
+  - owner: gittuf
+    repo: gittuf
+    name: gittuf
+    category: security
+  - owner: repository-service-tuf
+    repo: repository-service-tuf
+    name: Repository Service for TUF
+    category: security
+  - owner: policylabs
+    repo: ampel
+    name: AMPEL
+    category: security
+  - owner: bomctl
+    repo: bomctl
+    name: bomctl
+    category: security
+  - owner: darnitdevorg
+    repo: darnit
+    name: darnit
+    category: security
+  - owner: gemaraproj
+    repo: gemara
+    name: Gemara
+    category: security
+  - owner: ossf
+    repo: malicious-packages
+    name: Malicious Packages
+    category: security
+  - owner: mindersec
+    repo: minder
+    name: Minder
+    category: security
+  - owner: sigstore
+    repo: model-transparency
+    name: Model Signing
+    category: security
+  - owner: openbao
+    repo: openbao
+    name: OpenBao
+    category: security
+  - owner: openvex
+    repo: vexctl
+    name: OpenVEX
+    category: security
+  - owner: ortelius
+    repo: ortelius
+    name: Ortelius
+    category: security
+  - owner: ossf
+    repo: oss-crs
+    name: OSS-CRS
+    category: security
+  - owner: privateerproj
+    repo: pvtr
+    name: Privateer
+    category: security
+  - owner: protobom
+    repo: protobom
+    name: Protobom
+    category: security
+  - owner: SBOMit
+    repo: sbomit
+    name: SBOMit
+    category: security
+  - owner: secure-agentic-framework
+    repo: saf-mcp
+    name: Secure Agentic Framework
+    category: security
+  - owner: ossf
+    repo: security-insights
+    name: Security Insights
+    category: security
+  - owner: zarf-dev
+    repo: zarf
+    name: Zarf
+    category: security
+  - owner: ossf
+    repo: criticality_score
+    name: Criticality Score
+    category: security
+  - owner: ossf
+    repo: fuzz-introspector
+    name: Fuzz Introspector
+    category: security
+
+  # NeoNephos projects accepted in November 2026
+  - owner: thalamus-ai
+    repo: provider-native
+    name: Thalamus
+    category: platform
+  - owner: open-crypto-broker
+    repo: crypto-broker-server
+    name: Open Crypto Broker
+    category: security

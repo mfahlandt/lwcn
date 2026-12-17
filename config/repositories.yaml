@@ -248,7 +248,7 @@ repositories:
     cncf_status: incubating
     name: Confidential Containers
     owner: confidential-containers
-    repo: operator
+    repo: confidential-containers
   - category: networking
     cncf_status: incubating
     name: Container Network Interface (CNI)
@@ -546,7 +546,7 @@ repositories:
   - category: container-runtime
     cncf_status: sandbox
     name: composefs
-    owner: containers
+    owner: composefs
     repo: composefs
   - category: remote-procedure-call
     cncf_status: sandbox
@@ -1066,7 +1066,7 @@ repositories:
   - category: security
     cncf_status: sandbox
     name: Ratify
-    owner: ratify-project
+    owner: notaryproject
     repo: ratify
   - category: configuration
     cncf_status: sandbox
@@ -1226,9 +1226,25 @@ repositories:
     name: Allstar
     owner: ossf
     repo: allstar
+  - category: security
+    name: AMPEL
+    owner: policylabs
+    repo: ampel
+  - category: security
+    name: Best Practices Badge
+    owner: ossf
+    repo: best-practices-badge
+  - category: security
+    name: bomctl
+    owner: bomctl
+    repo: bomctl
+  - category: security
+    name: BOMHort
+    owner: seebom-labs
+    repo: BOMHort
   - category: build
     name: Buildah
-    owner: containers
+    owner: podman-container-tools
     repo: buildah
   - category: sustainability
     name: Chantico
@@ -1258,6 +1274,10 @@ repositories:
     name: CrateDB
     owner: crate
     repo: crate
+  - category: security
+    name: Criticality Score
+    owner: ossf
+    repo: criticality_score
   - category: storage
     name: CSI Snapshotter
     owner: kubernetes-csi
@@ -1266,10 +1286,18 @@ repositories:
     name: CVE Binary Tool
     owner: ossf
     repo: cve-bin-tool
+  - category: security
+    name: darnit
+    owner: darnitdevorg
+    repo: darnit
   - category: scheduling
     name: Descheduler
     owner: kubernetes-sigs
     repo: descheduler
+  - category: security
+    name: Fuzz Introspector
+    owner: ossf
+    repo: fuzz-introspector
   - category: operating-system
     name: Garden Linux
     owner: gardenlinux
@@ -1282,10 +1310,22 @@ repositories:
     name: Gateway API
     owner: kubernetes-sigs
     repo: gateway-api
+  - category: security
+    name: Gemara
+    owner: gemaraproj
+    repo: gemara
+  - category: security
+    name: gittuf
+    owner: gittuf
+    repo: gittuf
   - category: platform
     name: Greenhouse
     owner: cloudoperators
     repo: greenhouse
+  - category: security
+    name: GUAC
+    owner: guacsec
+    repo: guac
   - category: platform
     name: IronCore
     owner: ironcore-dev
@@ -1302,10 +1342,6 @@ repositories:
     name: kind
     owner: kubernetes-sigs
     repo: kind
-  - category: build
-    name: ko
-    owner: google
-    repo: ko
   - category: cli-tools
     name: kubectx
     owner: ahmetb
@@ -1318,10 +1354,26 @@ repositories:
     name: Luigi
     owner: luigi-project
     repo: luigi
+  - category: security
+    name: Malicious Packages
+    owner: ossf
+    repo: malicious-packages
+  - category: security
+    name: Minder
+    owner: mindersec
+    repo: minder
+  - category: security
+    name: Model Signing
+    owner: sigstore
+    repo: model-transparency
   - category: build
     name: Open Component Model (OCM)
     owner: open-component-model
     repo: open-component-model
+  - category: security
+    name: Open Crypto Broker
+    owner: open-crypto-broker
+    repo: crypto-broker-server
   - category: security
     name: Open Key Chain Manager (OpenKCM)
     owner: openkcm
@@ -1338,6 +1390,10 @@ repositories:
     name: Open Resource Discovery (ORD)
     owner: open-resource-discovery
     repo: specification
+  - category: security
+    name: OpenBao
+    owner: openbao
+    repo: openbao
   - category: platform
     name: OpenControlPlane
     owner: openmcp-project
@@ -1355,6 +1411,18 @@ repositories:
     owner: ossf
     repo: security-baseline
   - category: security
+    name: OpenVEX
+    owner: openvex
+    repo: vexctl
+  - category: security
+    name: Ortelius
+    owner: ortelius
+    repo: ortelius
+  - category: security
+    name: OSS-CRS
+    owner: ossf
+    repo: oss-crs
+  - category: security
     name: OSV Schema
     owner: ossf
     repo: osv-schema
@@ -1363,9 +1431,25 @@ repositories:
     owner: platform-mesh
     repo: platform-mesh
   - category: security
+    name: Privateer
+    owner: privateerproj
+    repo: pvtr
+  - category: security
+    name: Protobom
+    owner: protobom
+    repo: protobom
+  - category: security
     name: Rekor
     owner: sigstore
     repo: rekor
+  - category: security
+    name: Repository Service for TUF
+    owner: repository-service-tuf
+    repo: repository-service-tuf
+  - category: security
+    name: SBOMit
+    owner: SBOMit
+    repo: sbomit
   - category: security
     name: Scorecard GitHub Action
     owner: ossf
@@ -1379,18 +1463,34 @@ repositories:
     owner: kubernetes-sigs
     repo: secrets-store-csi-driver
   - category: security
-    name: SeeBOM
-    owner: seebom-labs
-    repo: seebom
+    name: Secure Agentic Framework
+    owner: secure-agentic-framework
+    repo: saf-mcp
+  - category: security
+    name: Security Insights
+    owner: ossf
+    repo: security-insights
+  - category: security
+    name: Sigstore Fulcio
+    owner: sigstore
+    repo: fulcio
   - category: container-tools
     name: Skopeo
-    owner: containers
+    owner: podman-container-tools
     repo: skopeo
+  - category: security
+    name: SLSA
+    owner: slsa-framework
+    repo: slsa
+  - category: platform
+    name: Thalamus
+    owner: thalamus-ai
+    repo: provider-native
   - category: security
     name: Trivy
     owner: aquasecurity
     repo: trivy
-  - category: backup
-    name: Velero
-    owner: vmware-tanzu
-    repo: velero
+  - category: security
+    name: Zarf
+    owner: zarf-dev
+    repo: zarf
