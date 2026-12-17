@@ -37,8 +37,10 @@ type landscape struct {
 
 // These projects publish releases in a different repo than their landscape entry.
 var releaseRepoOverrides = map[string]string{
-	"OpenTelemetry":           "https://github.com/open-telemetry/opentelemetry-collector",
-	"Confidential Containers": "https://github.com/confidential-containers/operator",
+	"OpenTelemetry": "https://github.com/open-telemetry/opentelemetry-collector",
+	// Renamed repos: GitHub search does not follow renames, so PR counts need the current name.
+	"composefs": "https://github.com/composefs/composefs",
+	"Ratify":    "https://github.com/notaryproject/ratify",
 }
 
 // FetchCNCFProjects reads active projects and their repos from the official landscape YAML.

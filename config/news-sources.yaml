@@ -5,6 +5,107 @@ rss_feeds:
   - name: "CNCF Blog"
     url: "https://www.cncf.io/feed/"
 
+  # Linux Foundation Blog
+  - name: "Linux Foundation Blog"
+    url: "https://www.linuxfoundation.org/blog/rss.xml"
+
+  # Contributor / SIG
+  - name: "Kubernetes Contributors"
+    url: "https://www.kubernetes.dev/blog/index.xml"
+
+  # CNCF project blogs
+  - name: "Istio Blog"
+    url: "https://istio.io/latest/blog/feed.xml"
+
+  - name: "Prometheus Blog"
+    url: "https://prometheus.io/blog/feed.xml"
+
+  - name: "OpenTelemetry Blog"
+    url: "https://opentelemetry.io/blog/index.xml"
+
+  - name: "Argo Project Blog"
+    url: "https://blog.argoproj.io/feed"
+
+  - name: "Backstage Blog"
+    url: "https://backstage.io/blog/rss.xml"
+
+  - name: "Crossplane Blog"
+    url: "https://blog.crossplane.io/rss/"
+
+  - name: "KubeVirt Blog"
+    url: "https://kubevirt.io/feed.xml"
+
+  - name: "Falco Blog"
+    url: "https://falco.org/feed.xml"
+
+  - name: "Flux Blog"
+    url: "https://fluxcd.io/blog/index.xml"
+
+  - name: "Open Policy Agent Blog"
+    url: "https://www.openpolicyagent.org/blog/rss.xml"
+
+  # AI infrastructure
+  - name: "llm-d Blog"
+    url: "https://llm-d.ai/blog/rss.xml"
+
+  - name: "Kubeflow Blog"
+    url: "https://blog.kubeflow.org/feed.xml"
+
+  - name: "PyTorch Foundation Blog"
+    url: "https://pytorch.org/blog/feed.xml"
+
+  # Foundations
+  - name: "LF AI & Data"
+    url: "https://lfaidata.foundation/feed/"
+
+  - name: "Apache Software Foundation"
+    url: "https://news.apache.org/feed/"
+
+  - name: "CD Foundation"
+    url: "https://cd.foundation/feed/"
+
+  - name: "FinOps Foundation"
+    url: "https://www.finops.org/feed/"
+
+  # Supply chain security
+  - name: "SLSA"
+    url: "https://slsa.dev/feed.xml"
+
+  # EU policy and sovereignty
+  - name: "Open Forum Europe"
+    url: "https://openforumeurope.org/feed/"
+
+  # Vendor feeds with an open-source angle
+  - name: "GitHub Security Lab"
+    url: "https://github.blog/tag/github-security-lab/feed/"
+    vendor: true
+
+  - name: "Google Open Source Blog"
+    url: "https://opensource.googleblog.com/feeds/posts/default"
+    vendor: true
+
+  # Optional additions (2027)
+  - name: "Tekton Blog"
+    url: "https://tekton.dev/blog/index.xml"
+
+  - name: "Podman Blog"
+    url: "https://blog.podman.io/feed/"
+
+  - name: "Open Source Initiative"
+    url: "https://opensource.org/feed"
+
+  - name: "Gaia-X"
+    url: "https://gaia-x.eu/feed/"
+    require_oss: true
+
+  - name: "Heise Open Source"
+    url: "https://www.heise.de/open/news/news-atom.xml"
+    require_oss: true
+
+  - name: "Chainguard Unchained"
+    url: "https://www.chainguard.dev/unchained/rss.xml"
+    vendor: true
+
   # Kubernetes Blog
   - name: "Kubernetes Blog"
     url: "https://kubernetes.io/feed.xml"
@@ -25,11 +126,6 @@ rss_feeds:
   - name: "NeoNephos Blog"
     url: "https://neonephos.org/feeds/blog/rss.xml"
 
-  # Broad editorial feed: only keep items with an open-source signal.
-  - name: "TechTarget"
-    url: "https://www.techtarget.com/cybersecurity/rss/ContentSyndication.xml"
-    require_oss: true
-
   # ------------------------------------------------------------------
   # Vendor / cloud-provider blogs (vendor: true)
   # LWCN covers open source only. Items from vendor feeds are kept ONLY if
@@ -49,15 +145,11 @@ rss_feeds:
     vendor: true
 
   - name: "Microsoft Open Source"
-    url: "https://cloudblogs.microsoft.com/opensource/feed/"
+    url: "https://opensource.microsoft.com/blog/feed/"
     vendor: true
 
   - name: "Azure DevOps Blog"
     url: "https://devblogs.microsoft.com/devops/feed/"
-    vendor: true
-
-  - name: "Azure Updates"
-    url: "https://azure.microsoft.com/en-us/updates/feed/"
     vendor: true
 
   - name: "Google Cloud Blog"
