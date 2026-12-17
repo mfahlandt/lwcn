@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"sync"
 	"time"
 
 	"github.com/google/go-github/v60/github"
@@ -13,6 +14,9 @@ import (
 
 type Client struct {
 	gh *github.Client
+
+	mu        sync.Mutex
+	canonical map[string]string // owner/repo -> canonical full_name
 }
 
 func NewClient(token string) *Client {
@@ -51,8 +55,8 @@ func (c *Client) GetReleasesInRange(ctx context.Context, owner, repo, category s
 	}
 
 	for _, r := range ghReleases {
-		// Skip drafts
-		if r.GetDraft() {
+		// Skip drafts, prereleases and rolling tags (canary, nightly, ...)
+		if r.GetDraft() || r.GetPrerelease() || models.IsRollingTag(r.GetTagName()) {
 			continue
 		}
 

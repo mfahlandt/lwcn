@@ -1,6 +1,9 @@
 package models
 
-import "time"
+import (
+	"strings"
+	"time"
+)
 
 type Release struct {
 	RepoOwner    string    `json:"repo_owner"`
@@ -28,4 +31,13 @@ type RepositoryConfig struct {
 
 type AdditionalReposConfig struct {
 	AdditionalRepositories []Repository `yaml:"additional_repositories"`
+}
+
+// IsRollingTag reports tags that are moved on every build rather than versions.
+func IsRollingTag(tag string) bool {
+	switch strings.ToLower(strings.TrimSpace(tag)) {
+	case "canary", "nightly", "latest", "edge":
+		return true
+	}
+	return false
 }

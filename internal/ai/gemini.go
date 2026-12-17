@@ -360,7 +360,7 @@ func appendTopStats(b *strings.Builder, stats []models.RepoStats, title, label s
 	count := 0
 	for _, s := range ranked {
 		n := value(s)
-		if n <= 0 || count == 3 {
+		if n <= 0 || count == 3 || (label == "merged PRs" && s.MergedPRsUnknown) {
 			break
 		}
 		if count == 0 {
@@ -386,7 +386,7 @@ func filterStableReleases(releases []models.Release) []models.Release {
 	for _, r := range releases {
 		// Only filter based on tag name, not GitHub's IsPrerelease flag
 		// Some projects mark patch releases as prerelease incorrectly
-		if !isPreRelease(r.TagName) {
+		if !isPreRelease(r.TagName) && !models.IsRollingTag(r.TagName) {
 			stable = append(stable, r)
 		} else {
 			filtered = append(filtered, fmt.Sprintf("%s/%s %s", r.RepoOwner, r.RepoName, r.TagName))
