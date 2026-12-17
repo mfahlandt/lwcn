@@ -66,6 +66,10 @@ func main() {
 		}
 	}
 
+	before := len(allNews)
+	allNews = news.DedupeByURL(allNews)
+	log.Printf("Dropped %d duplicate news items (same canonical URL)", before-len(allNews))
+
 	allNews, outsideWindow := models.FilterNewsInRange(allNews, windowStart, windowEnd)
 	log.Printf("Dropped %d news items outside publication window [%s, %s]", len(outsideWindow), windowStart.Format(time.RFC3339), windowEnd.Format(time.RFC3339))
 	for _, item := range outsideWindow {

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"strings"
 	"time"
 
 	"github.com/google/go-github/v60/github"
@@ -15,6 +16,8 @@ import (
 // number of commits on the default branch and number of merged pull requests.
 // Counts only — no sentiment, no opinion.
 func (c *Client) GetRepoStats(ctx context.Context, owner, repo, category string, start, end time.Time) (models.RepoStats, error) {
+	// Renamed repos: search does not follow redirects, so query the canonical name.
+	owner, repo = c.canonicalName(ctx, owner, repo)
 	stats := models.RepoStats{
 		RepoOwner:  owner,
 		RepoName:   repo,
@@ -57,10 +60,38 @@ func (c *Client) GetRepoStats(ctx context.Context, owner, repo, category string,
 	if total, err := c.searchTotal(ctx, mergedQuery); err == nil {
 		stats.MergedPRs = total
 	} else {
+		// Unknown, not zero: consumers must not rank or print this as 0.
+		stats.MergedPRsUnknown = true
 		log.Printf("  merged-PR search failed for %s/%s: %v", owner, repo, err)
 	}
 
 	return stats, nil
+}
+
+// canonicalName resolves the current owner/repo (GitHub redirects renamed
+// repos on GET repos/{owner}/{repo}). Cached per client; falls back to the
+// input on error.
+func (c *Client) canonicalName(ctx context.Context, owner, repo string) (string, string) {
+	key := strings.ToLower(owner + "/" + repo)
+	c.mu.Lock()
+	cached, ok := c.canonical[key]
+	c.mu.Unlock()
+	if !ok {
+		cached = owner + "/" + repo
+		if r, _, err := c.gh.Repositories.Get(ctx, owner, repo); err != nil {
+			log.Printf("  could not resolve canonical name for %s/%s: %v", owner, repo, err)
+		} else if fn := r.GetFullName(); strings.Count(fn, "/") == 1 {
+			cached = fn
+		}
+		c.mu.Lock()
+		if c.canonical == nil {
+			c.canonical = map[string]string{}
+		}
+		c.canonical[key] = cached
+		c.mu.Unlock()
+	}
+	o, r, _ := strings.Cut(cached, "/")
+	return o, r
 }
 
 // searchTotal returns the result count of an issue search. On a rate-limit
