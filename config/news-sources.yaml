@@ -9,6 +9,81 @@ rss_feeds:
   - name: "Linux Foundation Blog"
     url: "https://www.linuxfoundation.org/blog/rss.xml"
 
+  # Contributor / SIG
+  - name: "Kubernetes Contributors"
+    url: "https://www.kubernetes.dev/blog/index.xml"
+
+  # CNCF project blogs
+  - name: "Istio Blog"
+    url: "https://istio.io/latest/blog/feed.xml"
+
+  - name: "Prometheus Blog"
+    url: "https://prometheus.io/blog/feed.xml"
+
+  - name: "OpenTelemetry Blog"
+    url: "https://opentelemetry.io/blog/index.xml"
+
+  - name: "Argo Project Blog"
+    url: "https://blog.argoproj.io/feed"
+
+  - name: "Backstage Blog"
+    url: "https://backstage.io/blog/rss.xml"
+
+  - name: "Crossplane Blog"
+    url: "https://blog.crossplane.io/rss/"
+
+  - name: "KubeVirt Blog"
+    url: "https://kubevirt.io/feed.xml"
+
+  - name: "Falco Blog"
+    url: "https://falco.org/feed.xml"
+
+  - name: "Flux Blog"
+    url: "https://fluxcd.io/blog/index.xml"
+
+  - name: "Open Policy Agent Blog"
+    url: "https://www.openpolicyagent.org/blog/rss.xml"
+
+  # AI infrastructure
+  - name: "llm-d Blog"
+    url: "https://llm-d.ai/blog/rss.xml"
+
+  - name: "Kubeflow Blog"
+    url: "https://blog.kubeflow.org/feed.xml"
+
+  - name: "PyTorch Foundation Blog"
+    url: "https://pytorch.org/blog/feed.xml"
+
+  # Foundations
+  - name: "LF AI & Data"
+    url: "https://lfaidata.foundation/feed/"
+
+  - name: "Apache Software Foundation"
+    url: "https://news.apache.org/feed/"
+
+  - name: "CD Foundation"
+    url: "https://cd.foundation/feed/"
+
+  - name: "FinOps Foundation"
+    url: "https://www.finops.org/feed/"
+
+  # Supply chain security
+  - name: "SLSA"
+    url: "https://slsa.dev/feed.xml"
+
+  # EU policy and sovereignty
+  - name: "Open Forum Europe"
+    url: "https://openforumeurope.org/feed/"
+
+  # Vendor feeds with an open-source angle
+  - name: "GitHub Security Lab"
+    url: "https://github.blog/tag/github-security-lab/feed/"
+    vendor: true
+
+  - name: "Google Open Source Blog"
+    url: "https://opensource.googleblog.com/feeds/posts/default"
+    vendor: true
+
   # Kubernetes Blog
   - name: "Kubernetes Blog"
     url: "https://kubernetes.io/feed.xml"
