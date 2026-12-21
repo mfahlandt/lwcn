@@ -1,0 +1,8 @@
+🌐 Kubernetes v1.38.0 and Cert-Manager v1.22.0 released.
+
+Highlights this week:
+🔐 Cert-Manager v1.22.0 changes default ECDSA curve to P-384
+🛡️ OPA v1.23.3 patches security vulnerability GHSA-5g9p-48c5-fv9h
+📦 OpenBao v2.7.4 addresses parameter validation bypasses
+
+👉 Check out the latest edition in my newsletter!
