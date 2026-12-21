@@ -1,0 +1,4 @@
+🌐 Kubernetes v1.38.0 released.
+🔐 Cert-Manager v1.22.0 changes default ECDSA curve to P-384.
+🛡️ OPA v1.23.3 patches GHSA-5g9p-48c5-fv9h.
+Full breakdown:
