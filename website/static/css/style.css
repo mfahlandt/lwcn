@@ -568,3 +568,14 @@ body {
         background: rgba(255, 173, 96, 0.12);
     }
 }
+
+/* Images inside newsletter content never exceed the column */
+.newsletter-issue img {
+    max-width: 100%;
+    height: auto;
+}
+.newsletter-issue table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
