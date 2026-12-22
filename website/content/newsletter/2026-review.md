@@ -27,7 +27,7 @@ In March, coding agents opened 17% of all pull requests on GitHub. In September 
 
 That step is the story of 2026 in cloud native, and most of this review is about what is behind it and what it cost.
 
-This is our last post of 2026, so instead of only looking at last week we look at the whole year. Everything below comes from the LWCN pipeline itself: the 281 repositories we track, the 48 weekly article indexes and the 51 issues in the [feed](https://lwcn.dev/newsletter/feed.xml). For this review we also backfilled monthly commit, pull request and release counts for every tracked repository. Where the data has gaps, we say so. Where it cannot answer a question, we don't pretend it can.
+This is not a regular issue. Instead of looking at last week, we look at the whole year. Everything below comes from the LWCN pipeline itself: the 281 repositories we track, the 48 weekly article indexes and the 51 issues in the [feed](https://lwcn.dev/newsletter/feed.xml). For this review we also backfilled monthly commit, pull request and release counts for every tracked repository. Where the data has gaps, we say so. Where it cannot answer a question, we don't pretend it can.
 
 We also published three shorter reviews per foundation in the last week: [NeoNephos](/newsletter/2026-review-neonephos/), [OpenSSF](/newsletter/2026-review-openssf/) and [CNCF](/newsletter/2026-review-cncf/). This one covers everything together.
 
