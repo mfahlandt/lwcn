@@ -18,7 +18,7 @@ summary: "The Bundeswehr, the Bundesbank and SAP showed up. The commit graph bar
 ![NeoNephos 2026, Year in Review](/images/2026-review/neonephos-cover.jpg)
 
 
-This is the first of three short foundation reviews of 2026, followed by OpenSSF and CNCF. The full LWCN year in review comes out on December 29. All numbers cover January 1 to December 14, 2026.
+This is the first of three short foundation reviews of 2026, followed by OpenSSF and CNCF. The full LWCN year in review comes out on December 30. All numbers cover January 1 to December 14, 2026.
 
 "Digital sovereignty" was the phrase of the year in European tech. It was on keynote slides, in procurement papers and in more press releases than we care to count. Most of it was talk. NeoNephos is where some of that talk turned into code, and the code looks remarkably unexcited about the attention.
 
