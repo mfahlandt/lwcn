@@ -4,7 +4,7 @@ date: 2026-12-22T09:00:00Z
 lastmod: 2026-12-22T09:00:00Z
 draft: false
 images:
-  - /images/2026-review/neonephos-cover.png
+  - /images/2026-review/neonephos-cover.jpg
 keywords:
   - NeoNephos
   - Gardener
