@@ -51,7 +51,7 @@
 <meta property="og:description" content="{{ $finalDescription }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="{{ "images/og-image.png" | absURL }}">
+<meta property="og:image" content="{{ with .Params.images }}{{ index . 0 | absURL }}{{ else }}{{ "images/og-image.png" | absURL }}{{ end }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Last Week in Cloud Native - Weekly Kubernetes and CNCF Newsletter">
@@ -72,7 +72,7 @@
 <meta name="twitter:url" content="{{ .Permalink }}">
 <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} - Cloud Native News & CNCF Newsletter{{ else }}{{ $pageTitle }} | {{ .Site.Title }}{{ end }}">
 <meta name="twitter:description" content="{{ $finalDescription }}">
-<meta name="twitter:image" content="{{ "images/og-image.png" | absURL }}">
+<meta name="twitter:image" content="{{ with .Params.images }}{{ index . 0 | absURL }}{{ else }}{{ "images/og-image.png" | absURL }}{{ end }}">
 <meta name="twitter:image:alt" content="Last Week in Cloud Native - Weekly Kubernetes and CNCF Newsletter">
 
 <!-- Schema.org structured data -->
