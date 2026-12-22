@@ -205,6 +205,14 @@ If you expected prompt injection and MCP to drive the H2 security conversation: 
 
 **NeoNephos** (18 repos, 16 projects): the youngest foundation, and the one where sovereignty got a release cadence. Three repositories carry 58% of its merged PRs. [Full NeoNephos review](/newsletter/2026-review-neonephos/).
 
+## 💌 Thank you
+
+On LinkedIn alone, more than 1,000 people subscribed to it in the first twelve months. Over the last 365 days the newsletter on LinkedIn had 11,340 article views and 44,031 impressions.
+
+The readers are who we hoped for. The biggest groups among LinkedIn subscribers are software engineers (10%) and DevOps engineers (9%), followed by founders, platform engineers and SREs (2 to 3% each). People who run this stuff, not people who sell it.
+
+Thanks for reading.
+
 ## 🔮 Into 2027
 
 What the data supports for next year:
@@ -214,7 +222,7 @@ What the data supports for next year:
 - **Security work is dependency work.** The eMudhra wave showed that a single Go release can be the most important security event of a quarter. Watch your toolchain, not just your CVE scanner.
 - **AI is no longer a topic, it's the background.** A third of everything for twelve months straight. Next year the interesting question isn't whether AI shows up but which of the new 1.0 projects people actually run in production.
 
-Thanks for reading LWCN this year. See you in week 1.
+See you in week 1.
 
 ## 📐 How we counted
 
