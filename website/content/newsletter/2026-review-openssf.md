@@ -19,7 +19,7 @@ summary: "Merged PRs up by half, CVE fix releases nearly doubled, and a survey s
 
 ![OpenSSF 2026, Year in Review](/images/2026-review/openssf-cover.jpg)
 
-This is the second of three short foundation reviews of 2026, after [NeoNephos](/newsletter/2026-review-neonephos/) and before CNCF. The full LWCN year in review comes out on December 29. All numbers cover January 1 to December 14, 2026.
+This is the second of three short foundation reviews of 2026, after [NeoNephos](/newsletter/2026-review-neonephos/) and before CNCF. The full LWCN year in review comes out on December 30. All numbers cover January 1 to December 14, 2026.
 
 On October 21, PHP shipped fixes for two critical vulnerabilities that could let unauthenticated attackers run code on servers. PHP runs roughly 70% of the websites whose server-side language is known. The OpenSSF [response](https://openssf.org/blog/2026/11/03/the-php-security-wake-up-call-fixes-are-only-the-beginning/) was blunt: a coordinated security release is a milestone, not the finish line. The vulnerability stays a risk on every server that doesn't update.
 
