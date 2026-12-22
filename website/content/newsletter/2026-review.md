@@ -207,9 +207,9 @@ If you expected prompt injection and MCP to drive the H2 security conversation: 
 
 ## 💌 Thank you
 
-On LinkedIn alone, more than 1,000 people subscribed to it in the first twelve months. Over the last 365 days the newsletter on LinkedIn had 11,340 article views and 44,031 impressions.
+More than 1,000 people subscribed to LWCN on LinkedIn in its first twelve months. Over the last 365 days the newsletter on LinkedIn had 11,340 article views and 44,031 impressions.
 
-The readers are who we hoped for. The biggest groups among LinkedIn subscribers are software engineers (10%) and DevOps engineers (9%), followed by founders, platform engineers and SREs (2 to 3% each). People who run this stuff, not people who sell it.
+The readers are who we hoped for. The biggest groups among LinkedIn subscribers are software engineers (10%) and DevOps engineers (9%), followed by founders, platform engineers and SREs (2 to 3% each).
 
 Thanks for reading.
 
