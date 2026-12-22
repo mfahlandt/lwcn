@@ -1,7 +1,7 @@
 ---
 title: "2026 at the CNCF: Agents Moved In, Graduated Projects Patched"
-date: 2026-12-28T09:00:00Z
-lastmod: 2026-12-28T09:00:00Z
+date: 2026-12-29T09:00:00Z
+lastmod: 2026-12-29T09:00:00Z
 draft: false
 images:
   - /images/2026-review/cncf-cover.jpg
@@ -17,7 +17,7 @@ summary: "Monthly merged PRs up by three quarters, driven by sandbox projects an
 
 ![CNCF 2026, Year in Review](/images/2026-review/cncf-cover.jpg)
 
-This is the last of three short foundation reviews of 2026, after [NeoNephos](/newsletter/2026-review-neonephos/) and [OpenSSF](/newsletter/2026-review-openssf/). The full LWCN year in review comes out on December 29. All numbers come from the repositories in the [LWCN tracking config](https://github.com/mfahlandt/lwcn/blob/f23e789ff211540b059b0d8908c9ce52cd66c21c/config/repositories.yaml) as of December 14 and cover January 1 to December 14, 2026.
+This is the last of three short foundation reviews of 2026, after [NeoNephos](/newsletter/2026-review-neonephos/) and [OpenSSF](/newsletter/2026-review-openssf/). The full LWCN year in review comes out on December 30. All numbers come from the repositories in the [LWCN tracking config](https://github.com/mfahlandt/lwcn/blob/f23e789ff211540b059b0d8908c9ce52cd66c21c/config/repositories.yaml) as of December 14 and cover January 1 to December 14, 2026.
 
 At KubeCon in Salt Lake City on November 10, the CNCF [announced](https://www.cncf.io/announcements/2026/11/10/cncf-hits-major-milestones-with-global-community-growth-record-industry-investment-and-a-new-generation-of-projects-to-build-ai-systems-in-production/) 231 projects, 32 of them new in the past year. The headline projects were not schedulers or service meshes. They were OpenShell, a secure runtime for AI agents that NVIDIA contributed, and Agent Substrate. The same day, the KubeRay team [donated their operator](https://www.cncf.io/blog/2026/11/10/donating-kuberay-to-cncf/) to complete what they call the PARK stack: PyTorch, AI models, Ray and Kubernetes, all under the Linux Foundation.
 
