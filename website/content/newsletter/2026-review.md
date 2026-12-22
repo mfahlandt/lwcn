@@ -1,7 +1,7 @@
 ---
 title: "2026 in Cloud Native: The Year the Agents Started Committing"
-date: 2026-12-29T09:00:00Z
-lastmod: 2026-12-29T09:00:00Z
+date: 2026-12-30T09:00:00Z
+lastmod: 2026-12-30T09:00:00Z
 draft: false
 images:
   - /images/2026-review/review-cover.jpg
