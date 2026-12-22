@@ -15,6 +15,8 @@ keywords:
 description: "What the 16 NeoNephos projects (18 repositories) did in 2026: merged PRs, releases, security fixes and the foundation news we covered since October."
 summary: "The Bundeswehr, the Bundesbank and SAP showed up. The commit graph barely flinched. 18 repositories, about 10,000 merged PRs and a foundation that grew by doing the boring part well."
 ---
+![NeoNephos 2026, Year in Review](/images/2026-review/neonephos-cover.jpg)
+
 
 This is the first of three short foundation reviews of 2026, followed by OpenSSF and CNCF. The full LWCN year in review comes out on December 29. All numbers cover January 1 to December 14, 2026.
 
