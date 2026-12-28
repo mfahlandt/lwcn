@@ -1,0 +1,8 @@
+🛡️ Containerd patched CVE-2026-53490 in v2.4.4, v2.3.9, and v2.0.15.
+
+Highlights this week:
+🛡️ distribution v3.1.5 fixes two security issues and changes blob transfers
+📦 baremetal-operator v0.15.0 updates to Go 1.26 and Kubernetes libraries v0.37
+⚡ youki v0.9.0 reduces start execution time by 51%
+
+👉 Check out the latest edition in my newsletter!
