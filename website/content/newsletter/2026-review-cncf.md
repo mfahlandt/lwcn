@@ -83,6 +83,17 @@ Sandbox projects have the lowest share, which is what you would expect: fewer us
 
 One maintainer post from December shows what that work looks like in practice. CRI-O [ended support for container-level restore](https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/), because the existing path cannot enforce that checkpoint data comes from a trusted source. It is not a CVE. It is a maintainer team deciding that a feature it cannot secure should not exist, and writing down why. That is the kind of decision graduated projects make, and the kind sandbox projects have not had to make yet.
 
+## 🛠️ Who ran it
+
+The numbers above are maintainer work. The more interesting stories of the year came from the people running it, and almost all of them were about AI infrastructure on plain, boring CNCF building blocks:
+
+- **China Merchants Bank** [won the CNCF end user case study contest](https://www.cncf.io/announcements/2026/09/07/china-merchants-bank-wins-cncf-end-user-case-study-contest-for-unifying-ai-training-and-inference-on-kubernetes/) in September. One Kubernetes control plane with Kueue, KEDA, Prometheus, HAMi and Fluid now runs training, fine-tuning and inference on almost 10,000 accelerator cards. Average utilization went from 35% to more than 60%, and the cost per million tokens dropped by more than 60%.
+- **Meta** [won the same contest](https://www.cncf.io/announcements/2026/11/11/meta-wins-cncf-end-user-case-study-contest-for-accelerating-ai-infrastructure-deployments-from-hours-to-minutes/) in November with a GitOps platform on Argo CD and Kargo for about 100 clusters that serve AI research and inference. Routine deployments went from more than four hours to minutes. Terraform stays for the infrastructure.
+- **Adyen** [joined as a Platinum end user](https://www.cncf.io/announcements/2026/11/11/cncf-welcomes-adyen-as-platinum-end-user-member-to-advance-open-source-financial-infrastructure/), with more than 100 clusters on Cilium, Prometheus and OpenTelemetry, and open sourced kubectl-rexec for auditable `kubectl exec` in regulated environments.
+- An unnamed engineering organization [moved its 2,500-VM test lab](https://www.cncf.io/blog/2026/12/03/rebuilding-2500-vm-test-lab-on-kubevirt/) from about ten vSphere clusters to KubeVirt, with Metal3 still provisioning over IPMI as before. The tests didn't notice. That is the whole point.
+
+None of these is about the new agent projects. They are about Argo CD, KubeVirt, Prometheus and Cilium, the graduated layer from the security section. The agents get the keynotes, the graduated projects get the production workloads.
+
 ## 🎓 Moves we covered
 
 Graduations: [Dragonfly](https://www.cncf.io/announcements/2026/01/14/cloud-native-computing-foundation-announces-dragonflys-graduation/) (week 4), [OpenTelemetry](https://www.cncf.io/announcements/2026/05/21/cloud-native-computing-foundation-announces-opentelemetrys-graduation-solidifying-status-as-the-de-facto-observability-standard/) (week 22), [Cloud Native Buildpacks](https://www.cncf.io/announcements/2026/08/11/cncf-announces-graduation-of-cloud-native-buildpacks-advancing-the-standard-for-container-builds/) (week 34), [Kubeflow](https://www.cncf.io/announcements/2026/08/17/cncf-announces-kubeflows-graduation-solidifying-the-standard-for-cloud-native-ai-operations/) (week 35) and [Karmada](https://www.cncf.io/announcements/2026/09/07/cloud-native-computing-foundation-announces-karmada-graduation/) (week 38).
@@ -97,7 +108,7 @@ In total we linked **304** articles from cncf.io this year, spread over every mo
 
 ## 🧭 Our take
 
-The CNCF got a lot busier in 2026, and most of the growth came from two places: sandbox projects and agent infrastructure. Graduated projects grew slower, shipped fewer releases in the second half and put more of them into security fixes.
+The CNCF got a lot busier in 2026, and most of the growth came from two places: sandbox projects and agent infrastructure. Graduated projects grew slower, shipped fewer releases in the second half and put more of them into security fixes. And they are what banks, Meta and test labs actually run.
 
 That is the split to watch in 2027. New agent projects get the keynote slots and the momentum. The graduated projects that every one of those agents runs on get the CVEs, the Go toolchain bumps and decisions like CRI-O's. If the foundation wants agents in production, it has to fund the boring layer underneath as seriously as the new one on top.
 
